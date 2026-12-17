@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: raashi-server
+    runtime: python
+    plan: free
+    buildCommand: echo "no packages to install"
+    startCommand: python3 server.py
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: RAASHI_AI_API_KEY
+        sync: false
